@@ -1,0 +1,674 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>TKW Gourmet Food Labs — Chef TKW Personal BOH & Developer Vault</title>
+  <style>
+    :root {
+      --bg: #0c0a09;
+      --panel: #1c1917;
+      --panel-dark: #141210;
+      --border: #292524;
+      --text: #f5f5f4;
+      --muted: #a8a29e;
+      --amber: #f59e0b;
+      --amber-light: #fcd34d;
+      --emerald: #10b981;
+      --emerald-light: #6ee7b7;
+      --blue: #3b82f6;
+      --rose: #f43f5e;
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.5;
+    }
+    .mono { font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace; }
+    .serif { font-family: Georgia, Cambria, "Times New Roman", serif; }
+    header {
+      position: sticky;
+      top: 0;
+      z-index: 30;
+      background: rgba(12, 10, 9, 0.96);
+      backdrop-filter: blur(8px);
+      border-bottom: 1px solid var(--border);
+      padding: 14px 20px;
+    }
+    .header-inner {
+      max-width: 1280px;
+      margin: 0 auto;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+    }
+    .brand h1 {
+      margin: 0;
+      font-size: 1.15rem;
+      color: var(--amber-light);
+      letter-spacing: 0.02em;
+    }
+    .brand p {
+      margin: 2px 0 0;
+      font-size: 0.75rem;
+      color: var(--muted);
+    }
+    .tabs {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+      margin: 18px auto 0;
+      max-width: 1280px;
+      padding: 0 20px;
+    }
+    .tab-btn {
+      border: 1px solid var(--border);
+      background: var(--panel-dark);
+      color: var(--muted);
+      padding: 8px 13px;
+      border-radius: 10px;
+      font-size: 0.78rem;
+      font-weight: 600;
+      cursor: pointer;
+      transition: all 0.15s ease;
+    }
+    .tab-btn:hover { color: var(--text); border-color: #44403c; }
+    .tab-btn.active {
+      background: var(--amber);
+      color: #0c0a09;
+      border-color: var(--amber);
+      font-weight: 700;
+    }
+    main {
+      max-width: 1280px;
+      margin: 20px auto 60px;
+      padding: 0 20px;
+    }
+    .section { display: none; }
+    .section.active { display: block; }
+    .card {
+      background: var(--panel);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 20px;
+      margin-bottom: 18px;
+    }
+    .card-dark {
+      background: var(--panel-dark);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 15px;
+    }
+    .grid {
+      display: grid;
+      gap: 14px;
+    }
+    .grid-2 { grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); }
+    .grid-3 { grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); }
+    .grid-4 { grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); }
+    h2 {
+      margin: 0 0 8px;
+      font-family: Georgia, serif;
+      font-size: 1.45rem;
+      color: var(--text);
+    }
+    h3 {
+      margin: 0 0 8px;
+      font-size: 1rem;
+      color: var(--amber-light);
+    }
+    .badge {
+      display: inline-block;
+      padding: 3px 8px;
+      border-radius: 6px;
+      font-size: 0.7rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+    }
+    .badge-amber { background: rgba(245, 158, 11, 0.15); color: var(--amber-light); border: 1px solid rgba(245, 158, 11, 0.35); }
+    .badge-emerald { background: rgba(16, 185, 129, 0.15); color: var(--emerald-light); border: 1px solid rgba(16, 185, 129, 0.35); }
+    .badge-blue { background: rgba(59, 130, 246, 0.15); color: #93c5fd; border: 1px solid rgba(59, 130, 246, 0.35); }
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 0.82rem;
+    }
+    th, td {
+      padding: 10px 12px;
+      text-align: left;
+      border-bottom: 1px solid var(--border);
+      vertical-align: top;
+    }
+    th {
+      color: var(--amber-light);
+      font-size: 0.72rem;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      background: var(--panel-dark);
+    }
+    .btn {
+      background: var(--amber);
+      color: #0c0a09;
+      border: none;
+      border-radius: 8px;
+      padding: 8px 14px;
+      font-weight: 700;
+      font-size: 0.78rem;
+      cursor: pointer;
+    }
+    .btn-ghost {
+      background: var(--panel-dark);
+      color: var(--text);
+      border: 1px solid var(--border);
+    }
+    .btn-emerald {
+      background: var(--emerald);
+      color: #0c0a09;
+    }
+    pre {
+      background: var(--panel-dark);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 14px;
+      white-space: pre-wrap;
+      font-size: 0.78rem;
+      color: #e7e5e4;
+      margin: 10px 0 0;
+    }
+    input[type="range"], select, input[type="number"] {
+      width: 100%;
+      accent-color: var(--amber);
+      background: var(--panel-dark);
+      color: var(--text);
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      padding: 8px 10px;
+    }
+    .kpi {
+      font-size: 1.55rem;
+      font-weight: 800;
+      color: var(--emerald-light);
+    }
+    .small { font-size: 0.78rem; color: var(--muted); }
+    .step-row {
+      display: flex;
+      gap: 12px;
+      padding: 10px 0;
+      border-bottom: 1px solid var(--border);
+    }
+    .step-num {
+      width: 28px;
+      height: 28px;
+      border-radius: 999px;
+      background: var(--amber);
+      color: #0c0a09;
+      font-weight: 800;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+      font-size: 0.78rem;
+    }
+    @media print {
+      header, .tabs, .no-print { display: none !important; }
+      .section { display: block !important; page-break-inside: avoid; }
+      body { background: #fff; color: #111; }
+      .card, .card-dark { border-color: #ccc; background: #fff; }
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <div class="header-inner">
+      <div class="brand">
+        <h1 class="serif">TKW GOURMET FOOD LABS — PERSONAL DEVELOPER & BOH VAULT</h1>
+        <p class="mono">Chef TKW Private Edition · Offline Ready Standalone HTML · Updated Market-Aligned 2026 Schedule</p>
+      </div>
+      <div class="no-print" style="display:flex;gap:8px;flex-wrap:wrap;">
+        <button class="btn btn-ghost mono" onclick="window.print()">Print / Save PDF</button>
+      </div>
+    </div>
+  </header>
+
+  <nav class="tabs no-print">
+    <button class="tab-btn active" onclick="showTab('pricing', this)">1. Master Pricing & Menu</button>
+    <button class="tab-btn" onclick="showTab('calculators', this)">2. Profit & Dredge Calculators</button>
+    <button class="tab-btn" onclick="showTab('recipes', this)">3. Brine, Glazes & SOPs</button>
+    <button class="tab-btn" onclick="showTab('procurement', this)">4. Suppliers & Startup (£246.49)</button>
+    <button class="tab-btn" onclick="showTab('operations', this)">5. Steps 1–20 & 2-Tool Workflow</button>
+    <button class="tab-btn" onclick="showTab('jv', this)">6. Care Home JV & Demographics</button>
+    <button class="tab-btn" onclick="showTab('templates', this)">7. Copy-Paste Bios & Promo</button>
+  </nav>
+
+  <main>
+    <!-- TAB 1: MASTER PRICING & MENU -->
+    <section id="tab-pricing" class="section active">
+      <div class="card">
+        <span class="badge badge-amber mono">Master Market-Aligned Schedule</span>
+        <h2 style="margin-top:8px;">Complete TKW Product Lineup & Profit Margins</h2>
+        <p class="small">Benchmarked against Grasmere Farm, DukesHill (£42 Chicken Cushion), Côte at Home (£48–£60), Stein's (£50–£65), and Hawksmoor/Gaucho (£85–£115). Includes Woolcool 48h sub-4°C protection & Free DHL at £45–£50+.</p>
+        <div style="overflow-x:auto;margin-top:12px;">
+          <table>
+            <thead>
+              <tr>
+                <th>Product</th>
+                <th>Format / Weight</th>
+                <th>Primary Price</th>
+                <th>Sharing / Alternate</th>
+                <th>Storage & Shipping</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td><strong>Plan A: Luxury Dinner Party for 6</strong></td>
+                <td>6 individual 3-course dining crates (Velouté + Poultry Ballotine/Tenders + Cupcakes)</td>
+                <td class="mono" style="color:var(--emerald-light);font-weight:700;">£325.00 (£54.17/head)</td>
+                <td class="mono">Scales 4–30 guests</td>
+                <td>Chilled / Frozen · Free VIP DHL</td>
+              </tr>
+              <tr>
+                <td><strong>Scottish Côte de Boeuf Masterclass</strong></td>
+                <td>2-inch Dry-Aged Forerib (850g–1kg, Serves 2) + Duck-Fat Spuds + Turned Veg + Jus</td>
+                <td class="mono" style="color:var(--emerald-light);font-weight:700;">£110.00 (£55.00/head)</td>
+                <td class="mono">Trade COGS £55–£62 (52% GP)</td>
+                <td>Chilled 24h Oil Submersion · Free DHL</td>
+              </tr>
+              <tr>
+                <td><strong>Highland Lamb Showpiece Collection</strong></td>
+                <td>Herb-Crusted Half Rack / Bacon-Wrapped Cannon / Grand Duo (For 2–4)</td>
+                <td class="mono" style="color:var(--emerald-light);font-weight:700;">£79.00 (Rack) · £89.00 (Cannon)</td>
+                <td class="mono">£105.00 (Grand Duo)</td>
+                <td>Chilled + Redcurrant Jus · Free DHL</td>
+              </tr>
+              <tr>
+                <td><strong>The Tunnel-Boned Roast Showstopper</strong></td>
+                <td>Whole 1.8kg+ Free-Range Chicken (Bacon Lattice + Cumberland/Mushroom/Pistachio Farce, Feeds 6–8)</td>
+                <td class="mono" style="color:var(--emerald-light);font-weight:700;">£79.00</td>
+                <td class="mono">Maple-Mustard Glaze + Cider Tarragon Jus</td>
+                <td>Blast-Frozen (-18°C) · Oven from Thawed · Free DHL</td>
+              </tr>
+              <tr>
+                <td><strong>Supreme Luxury Chicken Double Box</strong></td>
+                <td>2 × 320g Pancetta Bone-in Supremes + Mushroom Duxelles + Spuds + Turned Veg + 4 Cupcakes (Feeds 2–4)</td>
+                <td class="mono" style="color:var(--emerald-light);font-weight:700;">£79.50</td>
+                <td class="mono">Complete 2-Course Box</td>
+                <td>Blast-Frozen (-18°C) · Free DHL</td>
+              </tr>
+              <tr>
+                <td><strong>The Rustic Bistro Chicken Kit</strong></td>
+                <td>2 Stuffed Thighs + 2 Drumsticks in Smoked Pancetta + Garlic Jus + Spuds + 4 Rolls (Serves 2)</td>
+                <td class="mono" style="color:var(--emerald-light);font-weight:700;">£45.00</td>
+                <td class="mono">Zero-waste dark-meat yield</td>
+                <td>Blast-Frozen (-18°C) · Free DHL</td>
+              </tr>
+              <tr>
+                <td><strong>Haggis & Bacon Balmoral Chicken Feast</strong></td>
+                <td>250g+ Haggis-Stuffed Bacon-Wrapped Breast + Whisky Sauce + Herb Potatoes + Roll + Cupcake</td>
+                <td class="mono" style="color:var(--emerald-light);font-weight:700;">£36.00 (Solo)</td>
+                <td class="mono">£62.00 (2-Person Sharing)</td>
+                <td>Blast-Frozen (-18°C)</td>
+              </tr>
+              <tr>
+                <td><strong>Boneless Chicken Fillet Feast Box</strong></td>
+                <td>2 × 250g Prime 24h Buttermilk Fillets + Dual Glazes + Wedges + Rolls (Serves 2)</td>
+                <td class="mono" style="color:var(--emerald-light);font-weight:700;">£38.00 (Serves 2)</td>
+                <td class="mono">£65.00 (4-Person Sharing)</td>
+                <td>Blast-Frozen (-18°C)</td>
+              </tr>
+              <tr>
+                <td><strong>Ultimate Crunch Dark Meat Kit</strong></td>
+                <td>500g Bone-in Wings, Thighs & Legs (24h Brine) + Dual Glazes + Wedges (Serves 2)</td>
+                <td class="mono" style="color:var(--emerald-light);font-weight:700;">£42.00 (Serves 2)</td>
+                <td class="mono">£72.00 (4-Person Sharing)</td>
+                <td>Blast-Frozen (-18°C)</td>
+              </tr>
+              <tr>
+                <td><strong>24h Buttermilk Crispy Chicken Fingers</strong></td>
+                <td>10 Jumbo Tenders (~500g) + Seasoned Shatter Dredge Bag + 2 Glazes + Wedges + Rolls</td>
+                <td class="mono" style="color:var(--amber-light);font-weight:700;">£28.50 Add-On (£45 Min. Basket)</td>
+                <td class="mono">£46.00 (Orig. Feast) / £48.00 (Buttermilk Feast)</td>
+                <td>Blast-Frozen (-18°C)</td>
+              </tr>
+              <tr>
+                <td><strong>Artisan Chilled Soup Kits</strong></td>
+                <td>Ayrshire Leek & Potato / Royal Crème de Barry / Versailles French Onion + Sourdough + Butter + Pipette</td>
+                <td class="mono" style="color:var(--emerald-light);font-weight:700;">£29.50 – £35.50 Solo</td>
+                <td class="mono">£58.00 – £62.00 Sharing</td>
+                <td>Blast-Chilled (<5°C)</td>
+              </tr>
+              <tr>
+                <td><strong>1KG Foraged Forest & Smoke Sausage Log</strong></td>
+                <td>4 Pre-Cut 250g Desktop Air-Fryer Portions (+£9.50 Mini-Roll Tub option)</td>
+                <td class="mono" style="color:var(--emerald-light);font-weight:700;">£34.50</td>
+                <td class="mono">Buy 3 Boxes &rarr; 4th FREE</td>
+                <td>Blast-Chilled</td>
+              </tr>
+              <tr>
+                <td><strong>Signature Fruit & Lava Cupcakes</strong></td>
+                <td>Choc Lava, Salted Caramel, Torched Meringue, Wild Raspberry, Pecan Coconut</td>
+                <td class="mono" style="color:var(--emerald-light);font-weight:700;">£11.50 (2-Pk) · £18.00 (4-Pk)</td>
+                <td class="mono">£24.00 (6-Pk) · £44.00 (12-Pk Free DHL)</td>
+                <td>Fresh Crush-Proof Dome</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+
+    <!-- TAB 2: PROFIT & DREDGE CALCULATORS -->
+    <section id="tab-calculators" class="section">
+      <div class="grid grid-2">
+        <!-- Profit & Commission Calculator -->
+        <div class="card">
+          <span class="badge badge-emerald mono">Live Financial Engine</span>
+          <h2 style="margin-top:8px;">Batch Profit & Channel Simulator</h2>
+          <div style="margin-top:12px;">
+            <label class="small mono">Weekly Batch Size: <strong id="calc-qty-val" style="color:var(--amber-light);">25</strong> kits</label>
+            <input type="range" id="calc-qty" min="10" max="100" step="5" value="25" oninput="updateBatchCalc()" />
+          </div>
+          <div style="margin-top:12px;">
+            <label class="small mono">Kit Tier Price</label>
+            <select id="calc-price" onchange="updateBatchCalc()">
+              <option value="29.50">£29.50 — Ayrshire Leek & Potato Velouté</option>
+              <option value="35.50">£35.50 — Royal Crème de Barry</option>
+              <option value="38.00" selected>£38.00 — Boneless Chicken Fillet Feast</option>
+              <option value="45.00">£45.00 — Rustic Bistro Chicken Kit</option>
+              <option value="79.00">£79.00 — Tunnel-Boned Roast Showstopper</option>
+              <option value="79.50">£79.50 — Supreme Luxury Double Box</option>
+              <option value="110.00">£110.00 — Scottish Côte de Boeuf Masterclass</option>
+            </select>
+          </div>
+          <div style="margin-top:12px;">
+            <label class="small mono">Sales Channel</label>
+            <select id="calc-channel" onchange="updateBatchCalc()">
+              <option value="direct">Direct Pre-Order (2.5% PayPal/Stripe)</option>
+              <option value="yumbles">Yumbles Marketplace (18% Commission)</option>
+            </select>
+          </div>
+          <div class="grid grid-2" style="margin-top:16px;">
+            <div class="card-dark">
+              <div class="small mono">GROSS REVENUE</div>
+              <div class="kpi mono" id="calc-gross">£950.00</div>
+            </div>
+            <div class="card-dark">
+              <div class="small mono">EST. NET PROFIT</div>
+              <div class="kpi mono" id="calc-net" style="color:var(--amber-light);">£482.50</div>
+            </div>
+          </div>
+          <p class="small mono" id="calc-breakdown" style="margin-top:10px;"></p>
+        </div>
+
+        <!-- Dredge Formulator -->
+        <div class="card">
+          <span class="badge badge-amber mono">R&D Kitchen Scaler</span>
+          <h2 style="margin-top:8px;">Shatter Dredge & Brine Batch Scaler</h2>
+          <div style="margin-top:12px;">
+            <label class="small mono">Portions (500g / 10 Fingers each): <strong id="dredge-qty-val" style="color:var(--amber-light);">25</strong></label>
+            <input type="range" id="dredge-qty" min="1" max="100" value="25" oninput="updateDredgeCalc()" />
+          </div>
+          <div style="margin-top:12px;">
+            <label class="small mono">Dredge Formula Profile</label>
+            <select id="dredge-profile" onchange="updateDredgeCalc()">
+              <option value="buttermilk">Ultra-Shatter Buttermilk (62% Flour / 32% Cornstarch / 2% Baking Powder / 4% Spice)</option>
+              <option value="heritage">Classic Heritage Gastropub (75% Flour / 20% Cornstarch / 0% BP / 5% Spice)</option>
+            </select>
+          </div>
+          <div class="card-dark" style="margin-top:16px;">
+            <div class="mono" style="font-size:0.82rem;line-height:1.7;" id="dredge-output"></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- TAB 3: BRINE, GLAZES & SOPS -->
+    <section id="tab-recipes" class="section">
+      <div class="grid grid-2">
+        <div class="card">
+          <span class="badge badge-blue mono">Food Safety & Thermodynamics</span>
+          <h2 style="margin-top:8px;">Blast-Cooling & Cryo SOP (&lt;5°C in 90 Mins)</h2>
+          <ol class="small" style="padding-left:18px;color:var(--text);">
+            <li><strong>01. Pre-Frozen Gastronorm Trays:</strong> Freeze twin 5L stainless Gastronorm pans to -18°C before cook starts.</li>
+            <li><strong>02. 90-Minute Core Drop:</strong> Pour cooked soup at 82°C+ into pre-frozen pans; verify &lt;5°C within 90 mins using calibrated UKAS probe before Cryovac sealing.</li>
+            <li><strong>03. Blast-Frozen Poultry (-18°C):</strong> Vacuum-seal 24h brined poultry immediately and freeze solid at -18°C. Eliminates transit bacteria growth completely.</li>
+            <li><strong>04. Raw Chateau Veg Rule:</strong> Courgettes are 95% water—NEVER blanch before vacuum sealing. Turn carrots &amp; courgettes raw; customer boils 4–5 mins at home.</li>
+          </ol>
+        </div>
+        <div class="card">
+          <span class="badge badge-amber mono">Glaze Lab Formulas</span>
+          <h2 style="margin-top:8px;">Signature Dual Glazes + Steak &amp; Roast Guides</h2>
+          <div class="card-dark" style="margin-bottom:10px;">
+            <h3>Batch #1: Dripping Hot Honey, Mustard &amp; Coriander</h3>
+            <p class="small">52% Pure British Honey, 24% Whole-Grain Mustard, Cider Vinegar, Aged Cayenne, Crushed Coriander Seeds, Sea Salt, Parsley. Allergen: <strong>MUSTARD</strong>.</p>
+          </div>
+          <div class="card-dark" style="margin-bottom:10px;">
+            <h3>Batch #2: Sweet Chilli, Roasted Garlic &amp; Fresh Lime</h3>
+            <p class="small">90-min slow-roasted whole garlic paste (12%), Red Chilli Paste (15%), Fresh Lime Juice (8%) &amp; Zest added off-heat. Zero artificial thickeners.</p>
+          </div>
+          <div class="card-dark">
+            <h3>Tunnel-Boned Roast Showstopper (1.8kg+ Bird)</h3>
+            <p class="small">Thaw 24–36h in fridge, rest 45m. Fan Oven 190°C: tent foil 45m, uncovered 20m, brush Maple-Mustard Glaze 10–15m to 74°C core. Rest 25–30m, warm Cider &amp; Tarragon Jus, carve 2cm pinwheels. Allergens: <strong>Pistachios, Mustard, Sulphites, Gluten</strong>.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- TAB 4: SUPPLIERS & STARTUP -->
+    <section id="tab-procurement" class="section">
+      <div class="card">
+        <span class="badge badge-emerald mono">£0 Personal Risk Pre-Order Model</span>
+        <h2 style="margin-top:8px;">One-Time Startup Equipment (£246.49 — Saved £78.50 on Stockpots)</h2>
+        <table>
+          <thead>
+            <tr><th>Item</th><th>Supplier</th><th>Cost</th><th>Chef Tip</th></tr>
+          </thead>
+          <tbody>
+            <tr><td>3x Heavy Catering Stockpots (20L–30L)</td><td>Already Owned</td><td class="mono">£0.00</td><td>Saves £78.50 upfront.</td></tr>
+            <tr><td>750W Commercial Immersion Stick Blender</td><td>Cater-Kwik / Nisbets</td><td class="mono">£95.00</td><td>Essential for 15L velouté emulsion.</td></tr>
+            <tr><td>Calibrated Digital Probe (UKAS)</td><td>ETI Thermapen</td><td class="mono">£38.00</td><td>Legal shield for 82°C cook / &lt;5°C chill logs.</td></tr>
+            <tr><td>Dual-Range Digital Kitchen Scale (0.1g–5kg)</td><td>Nisbets / Salter</td><td class="mono">£22.00</td><td>Exact salt/spice batch consistency.</td></tr>
+            <tr><td>500ml Stainless Portion Ladle</td><td>Nisbets</td><td class="mono">£12.50</td><td>One scoop = 500ml pouch.</td></tr>
+            <tr><td>300mm Impulse Bag Heat Sealer</td><td>Raja Pack UK</td><td class="mono">£39.99</td><td>Hermetic leak-proof seal on Cryovac bags.</td></tr>
+            <tr><td>Level 2 Food Hygiene Cert + FSA Council Reg</td><td>High Speed Training</td><td class="mono">£15.00</td><td>Council registration is free by law.</td></tr>
+            <tr><td>BS EN 1276 Sanitizer + Colour Boards</td><td>Nisbets</td><td class="mono">£24.00</td><td>Green veg / Yellow cooked / Blue bakery.</td></tr>
+          </tbody>
+        </table>
+      </div>
+
+      <div class="card">
+        <h3>Luxury Cold-Chain Packaging Suite (~£5.60 per Kit)</h3>
+        <table>
+          <thead>
+            <tr><th>Component</th><th>Supplier</th><th>Unit Cost</th><th>Spec</th></tr>
+          </thead>
+          <tbody>
+            <tr><td>Plain Matte Black Double-Wall Box</td><td>Tiny Box / Kite</td><td class="mono">£1.38</td><td>280x220x180mm (avoids £350 print plates)</td></tr>
+            <tr><td>Woolcool Sheep Wool Liner</td><td>Woolcool / Hydropac</td><td class="mono">£1.85</td><td>Certified 48h sub-4°C insulation</td></tr>
+            <tr><td>2x 500g Sub-Zero Gel Ice Packs</td><td>Hydropac</td><td class="mono">£0.84</td><td>Freeze solid -18°C; zero water leak</td></tr>
+            <tr><td>Stand-up Cryovac Heat-Seal Pouch</td><td>PouchDirect UK</td><td class="mono">£0.19</td><td>750–1000ml (saves £20/batch vs plastic tubs)</td></tr>
+            <tr><td>Sourdough Sleeve + Amber Jars + Pipettes + Print</td><td>BioPak / Ampulla / Solopress</td><td class="mono">£1.34</td><td>Includes Natasha's Law waterproof labels</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+    <!-- TAB 5: OPERATIONS (STEPS 1-20 & 2-TOOL WORKFLOW) -->
+    <section id="tab-operations" class="section">
+      <div class="grid grid-2">
+        <div class="card">
+          <span class="badge badge-amber mono">Weekly Operating Cadence</span>
+          <h2 style="margin-top:8px;">2-Tool Zero-Inventory Workflow</h2>
+          <div class="step-row"><div class="step-num">1</div><div><strong>Tool 1: PayPal / Stripe 1-Click Link</strong><br><span class="small">Text drop link Monday; collect 100% cash upfront before buying a single ingredient. Cut-off Wednesday 23:59 (auto-refund if below 25 threshold).</span></div></div>
+          <div class="step-row"><div class="step-num">2</div><div><strong>Thursday Morning Wholesale Run</strong><br><span class="small">Spend pre-paid customer cash at Auchnasaul Butcher / Booker Produce / Covent Garden. Zero surplus stock.</span></div></div>
+          <div class="step-row"><div class="step-num">3</div><div><strong>Thursday Prep &amp; Blast-Chill/Freeze</strong><br><span class="small">Simmer soups, brines, hand-turn raw veg, heat-seal pouches, verify &lt;5°C or -18°C core logs.</span></div></div>
+          <div class="step-row"><div class="step-num">4</div><div><strong>Tool 2: DHL Tracked 24 Parcel Dispatch</strong><br><span class="small">Pack Woolcool boxes with 2 frozen Hydropac gels Thursday evening; courier collects Friday morning for nationwide arrival.</span></div></div>
+        </div>
+
+        <div class="card">
+          <span class="badge badge-blue mono">20-Step Kitchen Checklist Summary</span>
+          <h2 style="margin-top:8px;">Pre-Launch to Dispatch SOP</h2>
+          <ol class="small" style="padding-left:18px;color:var(--text);columns:1;line-height:1.65;">
+            <li>Register food business free with local council (RB Greenwich / Bexley).</li>
+            <li>Complete Level 2 Food Hygiene online (£15) &amp; set up SFBB temperature logbook.</li>
+            <li>Verify calibration of UKAS probe thermometer (0°C ice water / 100°C boiling check).</li>
+            <li>Pre-freeze Gastronorm cooling pans &amp; Hydropac gel packs to -18°C 24h early.</li>
+            <li>Gather 25 YES votes / pre-orders before placing farm &amp; wholesale orders.</li>
+            <li>Butcher whole free-range birds &amp; reserve carcasses for in-house reduction stock.</li>
+            <li>24h buttermilk brine poultry; 24h herb oil submersion for Côte de Boeuf &amp; Lamb.</li>
+            <li>Prep sauces/glazes &amp; freeze Maître d'Hôtel butter rosettes solid at -20°C.</li>
+            <li>Blast-cool veloutés &lt;5°C in 90 mins; heat-seal Cryovac pouches &amp; apply Natasha's Law labels.</li>
+            <li>Assemble Woolcool boxes with tamper-evident tape &amp; upload DHL tracking numbers.</li>
+          </ol>
+        </div>
+      </div>
+    </section>
+
+    <!-- TAB 6: JV PROPOSAL & AREA DEMOGRAPHICS -->
+    <section id="tab-jv" class="section">
+      <div class="grid grid-2">
+        <div class="card">
+          <span class="badge badge-amber mono">Care Home Dark Kitchen JV</span>
+          <h2 style="margin-top:8px;">Two-Towers Joint Venture Blueprint</h2>
+          <p class="small">Utilizes idle night-time commercial care home kitchens (2 night shifts/wk, light-duty chef project manager start) with corporate marketing backing.</p>
+          <div class="card-dark" style="margin-top:10px;">
+            <p class="small"><strong>Phase 1 (Launch 1–50 boxes/wk):</strong> Standard kitchen wage + <strong>35% Net Profit</strong>.</p>
+            <p class="small"><strong>Phase 2 (Expansion 50+ boxes/wk):</strong> Dedicated KP hired + clean <strong>50/50 Equity Split</strong> scaling across 1–5 hubs.</p>
+            <p class="small"><strong>60-Day Zero-Risk Trial:</strong> Soft lead poll proves demand with £0 upfront spend before incorporation.</p>
+          </div>
+        </div>
+
+        <div class="card">
+          <span class="badge badge-emerald mono">Target Postcode Strategy</span>
+          <h2 style="margin-top:8px;">Area Demographics &amp; Pricing Intelligence</h2>
+          <table>
+            <thead><tr><th>Area</th><th>Median Income</th><th>Deliveroo AOV</th><th>Strategy</th></tr></thead>
+            <tbody>
+              <tr><td><strong>Chelsea (SW3/SW10)</strong></td><td class="mono">£95k–£150k+</td><td class="mono">£48.50–£65+</td><td>74% AB Grade. Sell Steaks £110, Party £325, Chicken £79.50. Never cheap-discount.</td></tr>
+              <tr><td><strong>Blackheath (SE3)</strong></td><td class="mono">£68k–£85k+</td><td class="mono">£42–£52</td><td>15 mins from SE28. Craft foodie audience; £65–£80 weekend bundles convert strongly.</td></tr>
+              <tr><td><strong>Chislehurst (BR7)</strong></td><td class="mono">£65k–£78k+</td><td class="mono">£38–£48</td><td>Commuter families love Friday £28.50 Tenders add-on &amp; £45 Bistro kits.</td></tr>
+              <tr><td><strong>Thamesmead (SE28)</strong></td><td class="mono">£38k–£48k</td><td class="mono">£18–£24</td><td>Flavour testing hub (22.2% Nextdoor YES rate); ship high-ticket boxes out to SE3/BR7/SW3.</td></tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+
+    <!-- TAB 7: COPY-PASTE BIOS & PROMO -->
+    <section id="tab-templates" class="section">
+      <div class="card">
+        <div style="display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap;">
+          <h3>Yumbles Artisan Seller Application Bio</h3>
+          <button class="btn mono" onclick="copyPre('yumbles-bio', this)">Copy Bio</button>
+        </div>
+        <pre id="yumbles-bio">🥩 TKW GOURMET FOOD LABS — YUMBLES SELLER APPLICATION BIO
+Founder: Chef TKW (41 Years Commercial Banquet & Elite Catering Experience)
+Brand: TKW Gourmet Food Labs (Prime Scottish Meats, Gourmet Chicken Kits, Artisan Soups & Patisserie)
+Products:
+• Plan A Luxury Dinner Party for 6 (£325): 6 complete dining boxes professionally prepared & finished at home
+• The Scottish Côte de Boeuf Masterclass (£110 for 2): 1kg dry-aged beef forerib, Maître d’Hôtel butter, peppercorn-whisky jus, duck-fat spuds & turned veg
+• Scottish Lamb Showpiece Feasts (£79–£105 for 2): French-trimmed half racks & bacon-wrapped stuffed cannons with rosemary-redcurrant jus & cold butter finish
+• The Tunnel-Boned Roast Showstopper (£79.00, Feeds 6–8): Hand-deboned 1.8kg+ free-range chicken in smoked bacon lattice with Cumberland sausage, wild mushroom, asparagus & pistachio farce, Maple-Mustard Glaze & Cider Tarragon Jus
+• The Supreme Luxury Bundle (£79.50 Double Box): 2 Pancetta-wrapped bone-in chicken supremes, wild mushroom duxelles, red wine jus, potatoes, veg & 4 cupcakes (vacuum-sealed)
+• The Rustic Bistro Kit (£45): Pancetta-wrapped stuffed bone-in thighs & drumsticks (zero food waste)
+• 24h Buttermilk Crispy Chicken Fingers (£28.50 Add-On / £48.00 2-Person Feast): 10 Jumbo fingers + seasoned dredge shaker bag & 2 dipping glazes
+• Highland Balmoral Chicken Feast (£36.00 Solo / £62.00 Sharing)
+• Artisan Chilled Soups (Ayrshire Leek & Potato, Royal Crème de Barry, Midnight Versailles French Onion)
+• Signature 5-Flavor Patisserie Cupcake Boxes (£11.50 2-Pk / £18.00 4-Pk / £24.00 6-Pk / £44.00 12-Pk)
+Packaging & Compliance:
+• Plain Matte Black Mailer Boxes + 100% British Woolcool Liners (48h sub-4°C) + Hydropac -18°C gel packs + DHL Tracked 24
+• FSA Council Registered, Level 2 Food Hygiene Certified, 100% Natasha's Law Allergen Labelling.</pre>
+      </div>
+
+      <div class="card">
+        <div style="display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap;">
+          <h3>WhatsApp / Facebook 25-Order Market Poll Copy</h3>
+          <button class="btn mono" onclick="copyPre('wa-promo', this)">Copy Promo</button>
+        </div>
+        <pre id="wa-promo">🍗 *TKW GOURMET FOOD LABS — PRE-LAUNCH MARKET RESEARCH*
+Hi everyone! 41-year catering chef here. Before launching our nationwide luxury blast-frozen gourmet chicken meal kits, prime Scottish meats, artisan soups & cupcakes, we are running a quick market research test!
+
+We need *25 customer confirmations* before commencing production:
+• The Tunnel-Boned Roast Showstopper (£79.00): Whole 1.8kg+ hand-deboned free-range chicken woven in bacon lattice with mushroom & pistachio farce (Feeds 6–8)
+• The Supreme Luxury Bundle (£79.50 Double Box): 2 Pancetta-wrapped bone-in chicken supremes (vacuum-sealed & blast-frozen to -18°C) + 4 luxury cupcakes
+• The Rustic Bistro Kit (£45): Pancetta-wrapped stuffed thighs & drumsticks (blast-frozen)
+• 24h Buttermilk Crispy Chicken Fingers (£28.50 Add-On / £48.00 2-Person Feast): 10 Jumbo fingers + seasoned dredge bag & 2 glazes
+• Scottish Balmoral Chicken Feast (£36.00 Solo / £62.00 Sharing)
+• Delivered nationwide via DHL cold-chain in 48h Woolcool insulation.
+
+👉 *Cast your 1-click vote here (zero payment or card details!):*
+https://ais-pre-br7zvt5zxobwegqiluklrp-264885243421.europe-west2.run.app</pre>
+      </div>
+    </section>
+  </main>
+
+  <script>
+    function showTab(id, btn) {
+      document.querySelectorAll('.section').forEach(s => s.classList.remove('active'));
+      document.querySelectorAll('.tab-btn').forEach(b => b.classList.remove('active'));
+      document.getElementById('tab-' + id).classList.add('active');
+      btn.classList.add('active');
+    }
+
+    function updateBatchCalc() {
+      const qty = Number(document.getElementById('calc-qty').value);
+      const price = Number(document.getElementById('calc-price').value);
+      const channel = document.getElementById('calc-channel').value;
+      document.getElementById('calc-qty-val').textContent = qty;
+
+      const gross = qty * price;
+      const foodRate = price >= 79 ? 0.32 : 0.18;
+      const ing = gross * foodRate;
+      const pkg = qty * 5.60;
+      const dhl = qty * 5.95;
+      const fee = channel === 'yumbles' ? gross * 0.18 : gross * 0.025;
+      const net = gross - ing - pkg - dhl - fee;
+      const margin = gross > 0 ? Math.round((net / gross) * 100) : 0;
+
+      document.getElementById('calc-gross').textContent = '£' + gross.toFixed(2);
+      document.getElementById('calc-net').textContent = '£' + net.toFixed(2) + ' (' + margin + '%)';
+      document.getElementById('calc-breakdown').textContent =
+        `Food: -£${ing.toFixed(2)} | Packaging: -£${pkg.toFixed(2)} | DHL: -£${dhl.toFixed(2)} | Channel Fee: -£${fee.toFixed(2)}`;
+    }
+
+    function updateDredgeCalc() {
+      const qty = Number(document.getElementById('dredge-qty').value);
+      const prof = document.getElementById('dredge-profile').value;
+      document.getElementById('dredge-qty-val').textContent = qty;
+      const totalDredgeGrams = qty * 200;
+      const flour = Math.round(totalDredgeGrams * (prof === 'buttermilk' ? 0.62 : 0.75));
+      const starch = Math.round(totalDredgeGrams * (prof === 'buttermilk' ? 0.32 : 0.20));
+      const bp = prof === 'buttermilk' ? Math.round(totalDredgeGrams * 0.02) : 0;
+      const spice = Math.round(totalDredgeGrams * (prof === 'buttermilk' ? 0.04 : 0.05));
+      const chickenKg = (qty * 0.5).toFixed(1);
+      const brineLitres = (qty * 0.35).toFixed(1);
+
+      document.getElementById('dredge-output').innerHTML =
+        `<div><strong>Chicken Breast / Fingers:</strong> ${chickenKg} kg (${qty * 10} jumbo fingers)</div>` +
+        `<div><strong>24h Buttermilk / Herb Brine:</strong> ${brineLitres} L</div>` +
+        `<div style="margin-top:6px;color:var(--amber-light);"><strong>Total Dry Dredge:</strong> ${(totalDredgeGrams / 1000).toFixed(2)} kg</div>` +
+        `<div>• Unbleached Wheat Flour: <strong>${flour} g</strong></div>` +
+        `<div>• Pure Cornstarch: <strong>${starch} g</strong></div>` +
+        (bp > 0 ? `<div>• Double-Acting Baking Powder: <strong>${bp} g</strong></div>` : '') +
+        `<div>• Signature Spice Matrix: <strong>${spice} g</strong></div>`;
+    }
+
+    function copyPre(id, btn) {
+      const text = document.getElementById(id).textContent;
+      navigator.clipboard.writeText(text).then(() => {
+        const orig = btn.textContent;
+        btn.textContent = 'Copied!';
+        setTimeout(() => (btn.textContent = orig), 2000);
+      });
+    }
+
+    updateBatchCalc();
+    updateDredgeCalc();
+  </script>
+</body>
+</html>
