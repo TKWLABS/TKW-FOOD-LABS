@@ -1,44 +1,38 @@
-# Gourmet Crunch Glaze Showroom
+# TKW Gourmet Food Labs
 
-Welcome to the official showroom for **Gourmet Crunch Glaze** — premium coating solutions for artisanal confections.
+The TKW Gourmet Food Labs website is a React and Vite application for showcasing Chef TKW’s meal-kit concepts, menu, production plans, and pre-order pages.
 
-## 🍫 About
+## Live website
 
-Gourmet Crunch Glaze specializes in high-quality coatings and glazes for fine chocolates, pastries, and gourmet treats. Our products combine premium ingredients with innovative textures to create memorable culinary experiences.
+https://tkwlabs.github.io/TKW-FOOD-LABS/
 
-## 🌟 Featured Products
+## Development
 
-- **Classic Chocolate Crunch** - Rich, decadent chocolate coating with satisfying crunch texture
-- **Golden Honey Glaze** - Sweet honey-infused coating with delicate caramel notes
-- **Strawberry Crunch** - Fresh strawberry flavor with natural fruit pieces
-- **Pistachio Elegance** - Premium pistachio coating with smooth, nutty finish
+Requirements: Node.js and npm.
 
-## 📍 View the Showroom
-
-Visit our live showroom at: https://TKWLABS.github.io/gourmet-crunch-glaze-showroom/
-
-## 📁 Project Structure
-
-```
-├── index.html       # Main showroom page
-├── styles.css       # Complete styling
-├── README.md        # This file
-└── .github/
-    └── workflows/   # GitHub Actions (optional)
+```bash
+npm install --legacy-peer-deps
+npm run dev
 ```
 
-## 🎨 Features
+The development server uses port 3000.
 
-- Responsive design that works on desktop and mobile
-- Product showcase with detailed information
-- Gallery section for visual inspiration
-- Contact form for inquiries
-- Smooth navigation and modern UI
+## Production build
 
-## 📧 Contact
+```bash
+npm run build
+npm run preview
+```
 
-For inquiries about our products, please use the contact form on our showroom website.
+The generated website is created in the `dist` folder.
 
----
+## Deployment
 
-**Gourmet Crunch Glaze** © 2026 | All rights reserved.
+A push to the `main` branch automatically builds and deploys the website through GitHub Actions.
+
+## Main folders
+
+- `src/` — React application, components, data, and services
+- `src/assets/images/` — images imported by application code
+- `public/` — public files and images available at the website URL
+- `.github/workflows/` — GitHub Pages deployment configuration
